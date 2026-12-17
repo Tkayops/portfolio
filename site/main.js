@@ -584,7 +584,7 @@ export async function createOrder(req: Req) {
   const C = [["#7c5cff", "AK", "<strong>Amina</strong> Nice. Can we cover the duplicate-key case in a test?"], ["#0f0f0f", "BO", "<strong>You</strong> Added <code>idempotency.test.ts</code> — 12 cases."], ["#ff7a45", "JL", "<strong>Jonas</strong> Looks great. Approving, ship it."]];
   const K = ["Lint", "Typecheck", "Unit tests (142)", "E2E · Playwright", "Preview deploy"];
   el.innerHTML = `<div class="rv">${C.map((c) => `<div class="rv__c" style="--c:${c[0]}"><b>${c[1]}</b><p>${c[2]}</p></div>`).join("")}</div>
-    <div class="ck"><h5>Checks</h5>${K.map((k) => `<div><i></i>${k}</div>`).join("")}<div class="merge">Merge pull request</div></div>`;
+    <div class="ck"><p class="ck__h">Checks</p>${K.map((k) => `<div><i></i>${k}</div>`).join("")}<div class="merge">Merge pull request</div></div>`;
   let started = false;
   function cycle() {
     if (!onScreen(el)) return setTimeout(cycle, 600);

@@ -293,7 +293,7 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.0
 .rv__c p{line-height:1.4}.rv__c p strong{font-weight:500}
 .rv__c code{font-family:var(--mono);font-size:.9em;background:var(--well);padding:1px 5px;border-radius:4px}
 .ck{display:grid;gap:8px;align-content:start;padding:12px;border-radius:12px;background:#fff;box-shadow:0 0 0 1px var(--line)}
-.ck h5{margin:0 0 2px;font-size:1em;font-weight:500}
+.ck__h{margin:0 0 2px;font-size:1em;font-weight:500;color:var(--ink)}
 .ck div{display:flex;align-items:center;gap:8px;color:var(--ink-2)}
 .ck i{width:14px;height:14px;border-radius:50%;border:2px solid #e0b324;border-right-color:transparent;animation:spin .8s linear infinite;flex:0 0 auto}
 .ck i.is-ok{border:0;background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12l4 4 8-8' stroke='white' stroke-width='3' fill='none'/%3E%3C/svg%3E") center/80% no-repeat;animation:none}
