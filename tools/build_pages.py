@@ -152,7 +152,7 @@ PROJECTS = [
         "kicker": "Case study · Data engineering · Health tech",
         "h1": "A governed data platform for hospitals",
         "lead": "Health Data Lakehouse brings a hospital's clinical, lab, pharmacy, finance, insurance and operations data into one place, and only lets people reach it through policy checks. Built with Debezium, Kafka, Apache Iceberg, dbt and PostgreSQL; entirely open source.",
-        "repo": GITHUB + "/data-lakehouse",
+        "repo": None,  # private repository: the page offers the code on request
         "lang": ["Python", "SQL", "Rego"],
         "facts": [("52", "published tables"), ("319", "data tests"), ("118", "policy tests"), ("17", "FHIR resource types"), ("16", "services running together")],
         "problem": [
@@ -185,7 +185,7 @@ PROJECTS = [
             "<strong>Security by design:</strong> policy checks, row-level security, de-identification and audit, not bolted on afterwards.",
             "<strong>Testing discipline:</strong> 319 data tests, 118 policy tests and 30 API tests, plus restore and failover drills.",
         ],
-        "note": "The repository ships with synthetic demo data only. It has been built and tested on a laptop; the remaining production steps (encrypted disks, server hardening) are documented in the repo.",
+        "note": "The repository is private; I'm happy to walk you through the code on a call. It ships with synthetic demo data only, and has been built and tested on a laptop, with the remaining production steps (encrypted disks, server hardening) documented.",
     },
     {
         "slug": "scrawl-ocr",
@@ -282,12 +282,19 @@ PROJECTS = [
 ]
 
 
+def code_button(p):
+    if p["repo"]:
+        return f'<a class="key key--ink" href="{p["repo"]}" rel="noopener">View the code on GitHub ↗</a>'
+    subject = escape("Code request: " + p["short"]).replace(" ", "%20")
+    return f'<a class="key key--ink" href="mailto:{EMAIL}?subject={subject}">Code available on request</a>'
+
+
 def project_page(p):
     path = f"/projects/{p['slug']}/"
     crumb_html, crumb_ld = breadcrumb(path, p["short"])
     schema = {"@context": "https://schema.org", "@graph": [
         {"@type": "SoftwareSourceCode", "name": p["short"], "headline": p["h1"], "description": p["desc"],
-         "url": SITE + path, "codeRepository": p["repo"], "programmingLanguage": p["lang"],
+         "url": SITE + path, **({"codeRepository": p["repo"]} if p["repo"] else {}), "programmingLanguage": p["lang"],
          "keywords": ", ".join(p["stack"]), "author": {"@id": PERSON_ID}, "dateModified": TODAY},
         {"@type": "Person", "@id": PERSON_ID, "name": "Bruce Omondi", "url": SITE + "/", "jobTitle": "Backend Software Developer", "sameAs": [GITHUB, LINKEDIN]},
         crumb_ld]}
@@ -298,7 +305,7 @@ def project_page(p):
   <h1 class="rv">{escape(p['h1'])}</h1>
   <p class="lead rv">{escape(p['lead'])}</p>
   <div class="hero__keys rv">
-    <a class="key key--ink" href="{p['repo']}" rel="noopener">View the code on GitHub ↗</a>
+    {code_button(p)}
     <a class="key" href="/#work">All projects</a>
   </div>
   {facts(p['facts'])}

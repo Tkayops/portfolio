@@ -20,11 +20,11 @@ const CONFIG = {
   ],
   chips: ["Popular", "AI", "Data", "Backend", "Web", "Health tech"],
   projects: [
-    { n: "Health Data Lakehouse", page: "/projects/health-data-lakehouse/", s: "Governed hospital data platform", tag: "Hot", f: ["Data", "Backend", "Health tech"], a: "#36c267", bg: "linear-gradient(160deg,#0d2016,#123d26 60%,#0a0a0a)", art: "code", tools: ["Pg", "Kf", "Dk"], d: "Clinical, lab, pharmacy, claims and operations data in one governed warehouse. Debezium CDC into Kafka, 52 published tables, 319 data tests and 118 policy tests, OPA access policies, Keycloak SSO, a Data API and an MLflow layer.", stack: ["PostgreSQL", "Kafka + Debezium", "dbt", "OPA", "Keycloak", "Docker"], code: "https://github.com/Tkayops/data-lakehouse" },
+    { n: "Health Data Lakehouse", page: "/projects/health-data-lakehouse/", s: "Governed hospital data platform", tag: "Hot", f: ["Data", "Backend", "Health tech"], a: "#36c267", bg: "linear-gradient(160deg,#0d2016,#123d26 60%,#0a0a0a)", art: "code", tools: ["Pg", "Kf", "Dk"], d: "Clinical, lab, pharmacy, claims and operations data in one governed warehouse. Debezium CDC into Kafka, 52 published tables, 319 data tests and 118 policy tests, OPA access policies, Keycloak SSO, a Data API and an MLflow layer.", stack: ["PostgreSQL", "Kafka + Debezium", "dbt", "OPA", "Keycloak", "Docker"], code: null, private: true },
     { n: "Scrawl OCR", page: "/projects/scrawl-ocr/", s: "Local OCR for handwriting & clinical forms", tag: "Hot", f: ["AI", "Health tech"], a: "#a78bfa", bg: "linear-gradient(160deg,#1a1033,#2c1a5c 55%,#0a0a0a)", art: "orb", tools: ["Py", "PT", "Ox"], d: "Reads messy handwriting and forms fully offline: TrOCR + SimpleHTR + RapidOCR, Bio_ClinicalBERT to rebuild unclear words, and extraction of fields, tables, doses and dates. Web UI, no GPU, nothing uploaded.", stack: ["Python", "PyTorch", "TrOCR", "ONNX Runtime", "ClinicalBERT"], code: "https://github.com/Tkayops/scrawl-ocr" },
     { n: "Gari", page: "/projects/gari/", s: "Garage management SaaS for Nairobi", tag: "Trending", f: ["Web", "Backend"], a: "#f5c542", bg: "linear-gradient(160deg,#2a2005,#3d2f08 55%,#0a0a0a)", art: "ui", tools: ["Fk", "JS", "Dk"], d: "Multi-tenant SaaS researched from real garage pain points: digital job cards, customer quote-approval links, M-Pesa code validation, VAT invoices ready for eTIMS, RBAC with an audit log and tested tenant isolation.", stack: ["Flask", "SQL", "Vanilla JS", "JWT", "Docker", "E2E tests"], code: "https://github.com/Tkayops/gari-garage-saas" },
     { n: "Agent00", s: "AI candidate-matching agent", tag: "Trending", f: ["AI"], a: "#38bdf8", bg: "linear-gradient(160deg,#071a26,#0b3148 55%,#0a0a0a)", art: "orb", tools: ["Py", "Ms", "AI"], d: "Parses job descriptions, gathers candidate profiles and ranks them by semantic fit using Mistral, keeping search history so past searches can be reused.", stack: ["Python", "Mistral", "Scraping", "Semantic ranking"], code: "https://github.com/Tkayops/Agent00" },
-    { n: "UlizaAI", s: "Ask the Kenyan Constitution", tag: "Hot", f: ["AI"], a: "#ff7a59", bg: "linear-gradient(160deg,#2b120b,#4a1d10 55%,#0a0a0a)", art: "code", tools: ["Py", "Li", "Fk"], d: "A retrieval-augmented question-answering agent: a LlamaIndex vector index over the Constitution, Mistral embeddings and a ReAct agent, served through Flask.", stack: ["LlamaIndex", "Mistral", "RAG", "Flask"], code: "https://github.com/Tkayops/UlizaAi" },
+    { n: "UlizaAI", s: "Ask the Kenyan Constitution", tag: "Hot", f: ["AI"], a: "#ff7a59", bg: "linear-gradient(160deg,#2b120b,#4a1d10 55%,#0a0a0a)", art: "code", tools: ["Py", "Li", "Fk"], d: "A retrieval-augmented question-answering agent: a LlamaIndex vector index over the Constitution, Mistral embeddings and a ReAct agent, served through Flask.", stack: ["LlamaIndex", "Mistral", "RAG", "Flask"], code: null, private: true },
     { n: "VOP LMS", s: "Learning platform · team project", tag: "Trending", f: ["Web", "Backend"], a: "#f472b6", bg: "linear-gradient(160deg,#2a0b1d,#4a1235 55%,#0a0a0a)", art: "ui", tools: ["No", "Re", "Sb"], d: "Backend developer on an LMS for the Voice of Prophecy initiative: OTP sign-in, role dashboards, auto-graded quizzes, reports by church hierarchy, certificates and SMS/email reminders.", stack: ["Node.js", "Express", "React", "MySQL", "Supabase"], code: "https://github.com/Tkayops/vop-lms-Supabase" },
   ],
   companies: [ // From the LinkedIn profile, oldest first. One appears per step as the year rolls.
@@ -408,10 +408,15 @@ track.innerHTML = CONFIG.projects.map((p, i) => `
       <div class="card__b">
         <span class="k">${p.s}</span><h4>${p.n}</h4><p>${p.d}</p>
         <span class="k">Stack</span><ul>${p.stack.map((s) => `<li>${s}</li>`).join("")}</ul>
-        <div class="card__go">${p.page ? `<a class="key key--ink" href="${p.page}">Case study</a>` : ""}${p.live ? `<a class="key" href="${p.live}" target="_blank" rel="noopener">Live ↗</a>` : ""}<a class="key ${p.page ? "" : "key--ink"}" href="${p.code}" target="_blank" rel="noopener">Code ↗</a></div>
+        <div class="card__go">${p.page ? `<a class="key key--ink" href="${p.page}">Case study</a>` : ""}${p.live ? `<a class="key" href="${p.live}" target="_blank" rel="noopener">Live ↗</a>` : ""}${codeLink(p, "key" + (p.page ? "" : " key--ink"), "Code ↗")}</div>
       </div>
     </div>
   </article>`).join("");
+// private repos get an email link instead of a GitHub link that would 404
+function codeLink(p, cls, label) {
+  if (p.private) return `<a class="${cls}" href="mailto:${CONFIG.email}?subject=${encodeURIComponent("Code request: " + p.n)}" title="The repository is private">Code on request</a>`;
+  return `<a class="${cls}" href="${p.code}" target="_blank" rel="noopener">${label}</a>`;
+}
 $$(".card", track).forEach((c) => c.setAttribute("style", c.getAttribute("style") + ";" + c.dataset.st));
 $$(".card", track).forEach((c) => c.addEventListener("click", (e) => {
   if (e.target.closest("a")) return;
@@ -684,7 +689,7 @@ pinsEl.addEventListener("click", (e) => {
   const b = e.target.closest(".pin"); if (!b) return;
   const p = CONFIG.projects[+b.dataset.pin];
   $$(".pin", pinsEl).forEach((x) => x.classList.toggle("is-sel", x === b));
-  pcard.innerHTML = `<span class="pcard__k">${p.s}</span><h4>${p.n}</h4><p>${p.d}</p><ul>${p.stack.map((t) => `<li>${t}</li>`).join("")}</ul>${p.page ? `<a class="key key--ink" href="${p.page}">Read the case study</a> ` : ""}<a class="key${p.page ? "" : " key--ink"}" href="${p.code}" target="_blank" rel="noopener">View code ↗</a><button type="button" class="help__x pcard__x" aria-label="Close">×</button>`;
+  pcard.innerHTML = `<span class="pcard__k">${p.s}</span><h4>${p.n}</h4><p>${p.d}</p><ul>${p.stack.map((t) => `<li>${t}</li>`).join("")}</ul>${p.page ? `<a class="key key--ink" href="${p.page}">Read the case study</a> ` : ""}${codeLink(p, "key" + (p.page ? "" : " key--ink"), "View code ↗")}<button type="button" class="help__x pcard__x" aria-label="Close">×</button>`;
   pcard.classList.add("is-on"); pcard.setAttribute("aria-hidden", "false");
 });
 foot.addEventListener("click", (e) => { if (!e.target.closest(".pin") && (!e.target.closest(".pcard") || e.target.closest(".pcard__x"))) { pcard.classList.remove("is-on"); $$(".pin.is-sel").forEach((x) => x.classList.remove("is-sel")); } });
