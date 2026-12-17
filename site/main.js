@@ -73,7 +73,7 @@ lenis.on("scroll", () => { lastScroll = performance.now(); nudge.classList.remov
 $$("[data-mail]").forEach((a) => { a.textContent = CONFIG.email; a.href = "mailto:" + CONFIG.email; });
 $$("[data-mail-btn]").forEach((a) => (a.href = "mailto:" + CONFIG.email + "?subject=" + encodeURIComponent("Hello Bruce")));
 $$("[data-cv]").forEach((a) => { a.href = CONFIG.cv; a.setAttribute("download", "Bruce-Omondi-CV.pdf"); });
-$$("[data-social]").forEach((n) => (n.innerHTML = CONFIG.socials.map((s) => `<a href="${s.u}" target="_blank" rel="noopener" aria-label="${s.n}">${s.k}</a>`).join("")));
+$$("[data-social]").forEach((n) => (n.innerHTML = CONFIG.socials.map((s) => `<a href="${s.u}" target="_blank" rel="noopener"><span aria-hidden="true">${s.k}</span><span class="sr-only">${s.n}</span></a>`).join("")));
 
 /* ================================================================
    GREEN WAVE — split headings into letters; they rise through green
@@ -249,13 +249,14 @@ function mapView(canvas, city, anchor, zoom = 1.3) {
   v.resize = () => {
     const r = canvas.getBoundingClientRect(); // includes transforms; use offset sizes instead
     v.cw = canvas.offsetWidth; v.ch = canvas.offsetHeight;
-    canvas.width = v.cw * DPR; canvas.height = v.ch * DPR;
+    v.dpr = innerWidth < 860 ? 1 : DPR; // phones: 1x pixels for a decorative background
+    canvas.width = v.cw * v.dpr; canvas.height = v.ch * v.dpr;
     v.s = Math.max(v.cw / city.w, v.ch / city.h) * zoom;
     const a = anchor(v.cw, v.ch);
     v.ox = a.x - city.hq.x * v.s; v.oy = a.y - city.hq.y * v.s;
   };
   v.pt = (x, y) => ({ x: v.ox + x * v.s, y: v.oy + y * v.s });
-  v.base = (img) => { ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.drawImage(img, v.ox, v.oy, city.w * v.s, city.h * v.s); };
+  v.base = (img) => { ctx.setTransform(v.dpr, 0, 0, v.dpr, 0, 0); ctx.drawImage(img, v.ox, v.oy, city.w * v.s, city.h * v.s); };
   return v;
 }
 
@@ -320,7 +321,7 @@ function heroFrame(t) {
     ctx.ellipse(hq.x, hq.y, R + th, (R + th) * 0.5, 0, 0, 7);
     ctx.ellipse(hq.x, hq.y, Math.max(1, R - th), Math.max(1, R - th) * 0.5, 0, 0, 7, true);
     ctx.clip(); ctx.globalAlpha = al; heroV.base(city.col); ctx.restore();
-    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    ctx.setTransform(heroV.dpr, 0, 0, heroV.dpr, 0, 0);
     ctx.beginPath(); ctx.ellipse(hq.x, hq.y, R, R * 0.5, 0, 0, 7);
     ctx.strokeStyle = `rgba(54,194,103,${al * 0.7})`; ctx.lineWidth = 1.5; ctx.stroke();
   }
@@ -406,7 +407,7 @@ track.innerHTML = CONFIG.projects.map((p, i) => `
         <div class="card__tools">${p.tools.map((t) => `<b>${t}</b>`).join("")}</div>
       </div>
       <div class="card__b">
-        <span class="k">${p.s}</span><h4>${p.n}</h4><p>${p.d}</p>
+        <span class="k">${p.s}</span><h3>${p.n}</h3><p>${p.d}</p>
         <span class="k">Stack</span><ul>${p.stack.map((s) => `<li>${s}</li>`).join("")}</ul>
         <div class="card__go">${p.page ? `<a class="key key--ink" href="${p.page}">Case study</a>` : ""}${p.live ? `<a class="key" href="${p.live}" target="_blank" rel="noopener">Live ↗</a>` : ""}${codeLink(p, "key" + (p.page ? "" : " key--ink"), "Code ↗")}</div>
       </div>
@@ -682,7 +683,7 @@ let footV, footP = 0, footVis = false;
 // each pin is a project, standing on the map; fractions of the map box
 const PINS = [[0.14, 0.42], [0.86, 0.36], [0.3, 0.02], [0.7, 0.0], [0.33, 0.95], [0.67, 0.9]];
 const badge = (n) => { const w = n.split(/\s+/); return w.length > 1 ? w.map((x) => x[0]).join("").slice(0, 2) : n[0] + n[1].toLowerCase(); };
-pinsEl.innerHTML = CONFIG.projects.slice(0, PINS.length).map((p, i) => `<button class="pin" type="button" data-pin="${i}" style="transition-delay:${0.1 * i}s;--a:${p.a};--bob:${(i * 0.45).toFixed(2)}s" aria-label="Open ${p.n}"><span class="pin__tag"><b>${badge(p.n)}</b><span class="pin__t">${p.n}<small>Open project</small></span><em>↗</em></span><i class="pin__beam"></i><i class="pin__pad"></i></button>`).join("");
+pinsEl.innerHTML = CONFIG.projects.slice(0, PINS.length).map((p, i) => `<button class="pin" type="button" data-pin="${i}" style="transition-delay:${0.1 * i}s;--a:${p.a};--bob:${(i * 0.45).toFixed(2)}s" ><span class="pin__tag"><b aria-hidden="true">${badge(p.n)}</b><span class="pin__t">${p.n}<small>Open project</small></span><em aria-hidden="true">↗</em></span><i class="pin__beam"></i><i class="pin__pad"></i></button>`).join("");
 const RING = "SAY HELLO · SAY HELLO · ".split("");
 ring.innerHTML = RING.map((c) => `<b>${c}</b>`).join("");
 const ringB = $$("b", ring);
@@ -690,7 +691,7 @@ pinsEl.addEventListener("click", (e) => {
   const b = e.target.closest(".pin"); if (!b) return;
   const p = CONFIG.projects[+b.dataset.pin];
   $$(".pin", pinsEl).forEach((x) => x.classList.toggle("is-sel", x === b));
-  pcard.innerHTML = `<span class="pcard__k">${p.s}</span><h4>${p.n}</h4><p>${p.d}</p><ul>${p.stack.map((t) => `<li>${t}</li>`).join("")}</ul>${p.page ? `<a class="key key--ink" href="${p.page}">Read the case study</a> ` : ""}${codeLink(p, "key" + (p.page ? "" : " key--ink"), "View code ↗")}<button type="button" class="help__x pcard__x" aria-label="Close">×</button>`;
+  pcard.innerHTML = `<span class="pcard__k">${p.s}</span><h3>${p.n}</h3><p>${p.d}</p><ul>${p.stack.map((t) => `<li>${t}</li>`).join("")}</ul>${p.page ? `<a class="key key--ink" href="${p.page}">Read the case study</a> ` : ""}${codeLink(p, "key" + (p.page ? "" : " key--ink"), "View code ↗")}<button type="button" class="help__x pcard__x" aria-label="Close">×</button>`;
   pcard.classList.add("is-on"); pcard.setAttribute("aria-hidden", "false");
 });
 foot.addEventListener("click", (e) => { if (!e.target.closest(".pin") && (!e.target.closest(".pcard") || e.target.closest(".pcard__x"))) { pcard.classList.remove("is-on"); $$(".pin.is-sel").forEach((x) => x.classList.remove("is-sel")); } });
@@ -718,7 +719,7 @@ function footFrame(t) {
       a ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
     }
     ctx.closePath(); ctx.save(); ctx.clip(); footV.base(city.col); ctx.restore();
-    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    ctx.setTransform(footV.dpr, 0, 0, footV.dpr, 0, 0);
     ctx.shadowColor = "rgba(125,255,162,.95)"; ctx.shadowBlur = 24; ctx.strokeStyle = `rgba(200,255,215,${0.9 * (1 - p * 0.6)})`; ctx.lineWidth = 3; ctx.stroke();
     ctx.restore();
   }
@@ -802,26 +803,29 @@ function resizeMaps() {
   heroV && heroV.resize(); footV && footV.resize(); footV && footPlace();
 }
 let lastT = performance.now();
+let lastDraw = 0;
 function loop(t) {
   const dt = Math.min(64, t - lastT); lastT = t;
-  if (heroActive) heroFrame(t);
   rowsFrame(dt);
-  footFrame(t);
+  // the map canvases are slow ambient motion: 30 frames a second is plenty and halves the work
+  if (t - lastDraw >= 32) {
+    lastDraw = t;
+    if (heroActive) heroFrame(t);
+    footFrame(t);
+  }
   requestAnimationFrame(loop);
 }
 
 (async function boot() {
+  // the city is drawn in a worker while the page comes up; it fades in when it's ready
+  const cityReady = new Promise((r) => setTimeout(r, 0)).then(() => cityInWorker().catch(() => buildCity()));
   const n = $("[data-loader-n]"), bar = $("[data-loader-bar]"), o = { v: 0 };
-  const count = gsap.to(o, { v: 100, duration: RM ? 0.2 : 1.8, ease: "zero", onUpdate: () => { n.textContent = Math.round(o.v); bar.style.transform = `scaleX(${o.v / 100})`; } });
-  await new Promise((r) => setTimeout(r, 30));
-  city = await cityInWorker().catch(() => buildCity());
-  await (document.fonts ? document.fonts.ready : Promise.resolve());
-  await count.then();
+  const count = gsap.to(o, { v: 100, duration: RM ? 0.2 : 0.8, ease: "zero", onUpdate: () => { n.textContent = Math.round(o.v); bar.style.transform = `scaleX(${o.v / 100})`; } });
+  const fonts = document.fonts ? Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1200))]) : Promise.resolve();
+  await Promise.all([fonts, count.then()]);
 
   placeMark();
-  heroV = mapView(heroCv, city, () => markC, 2.0);
-  footV = mapView(footCv, city, (w, h) => { const b = footBand(); return { x: w / 2, y: Math.max(h * 0.52, b.top + (b.bot - b.top) * 0.45 + 60) }; }, 1.9);
-  resizeMaps(); measureRows();
+  measureRows();
   heroScroll(); workScroll(); processScroll(); matchScroll(); hireScroll(); footScroll();
   requestAnimationFrame(loop);
 
@@ -832,6 +836,14 @@ function loop(t) {
   lenis.start();
   ScrollTrigger.refresh();
   lastScroll = performance.now();
+
+  cityReady.then((c) => {
+    city = c;
+    heroV = mapView(heroCv, city, () => markC, 2.0);
+    footV = mapView(footCv, city, (w, h) => { const b = footBand(); return { x: w / 2, y: Math.max(h * 0.52, b.top + (b.bot - b.top) * 0.45 + 60) }; }, 1.9);
+    resizeMaps();
+    heroCv.classList.add("is-drawn"); footCv.classList.add("is-drawn");
+  });
 
   let rz;
   addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { placeMark(); resizeMaps(); measureRows(); ScrollTrigger.refresh(); }, 150); });

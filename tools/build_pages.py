@@ -13,7 +13,7 @@ SITE = "https://ochiengbruce.tech"
 EMAIL = "bruceomondi960@gmail.com"
 GITHUB = "https://github.com/Tkayops"
 LINKEDIN = "https://www.linkedin.com/in/bruce-omondi-"
-CSS_V = "1"
+CSS_V = "2"
 TODAY = os.environ.get("PAGES_DATE") or date.today().isoformat()
 YEAR = TODAY[:4]
 PERSON_ID = SITE + "/#person"
@@ -46,9 +46,7 @@ def head(title, desc, path, schema):
 <meta name="twitter:title" content="{escape(title)}">
 <meta name="twitter:description" content="{escape(desc)}">
 <meta name="twitter:image" content="{SITE}/og.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Newsreader:ital,opsz,wght@1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/page.css?v={CSS_V}">
 <script type="application/ld+json">
 {json.dumps(schema, indent=1, ensure_ascii=False)}
