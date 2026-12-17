@@ -33,20 +33,20 @@ jobs:
     outputs:
       tag: ${{ steps.tag.outputs.tag }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - id: tag
         run: echo "tag=sha-${GITHUB_SHA::12}" >> "$GITHUB_OUTPUT"
 
-      - uses: docker/setup-buildx-action@v3
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
 
-      - uses: docker/login-action@v3
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - uses: docker/build-push-action@v6
+      - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
           context: .
           file: deploy/portfolio/Dockerfile
@@ -65,7 +65,20 @@ jobs:
       name: production
       url: https://ochiengbruce.tech
     steps:
+      - name: Check the deploy secrets are set
+        id: check
+        env:
+          HOST: ${{ secrets.VPS_HOST }}
+        run: |
+          if [ -n "$HOST" ]; then
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::Deploy skipped: add VPS_HOST, VPS_SSH_KEY and VPS_KNOWN_HOSTS to the production environment to enable it."
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Deploy over SSH (the key can only run the deploy script)
+        if: steps.check.outputs.configured == 'true'
         env:
           SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
           KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
@@ -81,6 +94,7 @@ jobs:
           rm -f ~/.ssh/deploy
 
       - name: Confirm the live site serves this commit
+        if: steps.check.outputs.configured == 'true'
         run: |
           for _ in $(seq 1 30); do
             live=$(curl -fs "$SITE/version.txt" || true)
@@ -91,6 +105,7 @@ jobs:
           exit 1
 
       - name: Live pages respond
+        if: steps.check.outputs.configured == 'true'
         run: |
           for path in / /services/ /projects/gari/ /cv.pdf; do
             code=$(curl -s -o /dev/null -w '%{http_code}' "$SITE$path")
