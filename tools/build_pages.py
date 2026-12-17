@@ -364,7 +364,8 @@ PROJECTS = [
         "kicker": "Case study · Team project · Web platform",
         "h1": "A learning platform for Bible study across Kenya's churches",
         "lead": "VOP LMS supports the Voice of Prophecy initiative of the Seventh-day Adventist Church with structured online Bible study: courses in English and Swahili, quizzes, progress tracking and certificates, organised around the church's own structure. A team project by Kellzman Tech Ltd, where I worked on the backend.",
-        "repo": GITHUB + "/vop-lms-Supabase",
+        "repo": None,
+        "no_code": True,  # private client project: no code button at all
         "lang": ["JavaScript", "SQL"],
         "facts": [("36", "lessons across 2 courses"), ("2", "languages: English and Swahili"), ("3", "dashboards: admin, instructor, learner"), ("50%", "pass mark on lesson quizzes")],
         "problem": [
@@ -376,9 +377,9 @@ PROJECTS = [
             "<strong>Sign-in tied to real records:</strong> Clerk handles authentication, and each Clerk account maps to exactly one user record with a role and a church.",
             "<strong>Role-based dashboards</strong> for administrators, instructors and learners.",
             "<strong>Bilingual content:</strong> 36 lessons across two courses, <em>Discover</em> in English and <em>Ugunduzi</em> in Swahili, with lesson HTML sanitised before it is shown.",
-            "<strong>Learning loop:</strong> lesson quizzes with a 50% pass mark, progress recorded lesson by lesson, and certificates on completion.",
+            "<strong>Learning loop:</strong> lesson quizzes with a 50% pass mark, progress recorded lesson by lesson, and a certificates section on the learner dashboard.",
             "<strong>The church's structure in the data:</strong> Kenya's SDA unions, conferences and churches, so reports can follow the organisation.",
-            "<strong>Instructor tools</strong> to spot inactive learners, and an offline indicator so learners know when they've lost connection.",
+            "<strong>Admin and instructor dashboards,</strong> including a view of inactive learners, and an offline indicator so learners know when they've lost connection.",
         ],
         "flow": [
             "People",
@@ -393,12 +394,14 @@ PROJECTS = [
             "<strong>Data modelling around a real organisation</strong> and its hierarchy.",
             "<strong>Serving learners in two languages,</strong> with safe handling of rich lesson content.",
         ],
-        "note": "Team: Emmanuel Okoth (project lead, front end), Elly Omollo (front end) and Bruce Omondi (back end), at Kellzman Tech Ltd.",
+        "note": "A work in progress for a client, so the code is private. Sign-in, courses, lessons and learner progress run against the database; the admin and instructor dashboards still use sample data, and certificates are being finished. Team: Emmanuel Okoth (project lead, front end), Elly Omollo (front end) and Bruce Omondi (back end), at Kellzman Tech Ltd.",
     },
 ]
 
 
 def code_button(p):
+    if p.get("no_code"):
+        return ""
     if p["repo"]:
         return f'<a class="key key--ink" href="{p["repo"]}" rel="noopener">View the code on GitHub ↗</a>'
     subject = escape("Code request: " + p["short"]).replace(" ", "%20")
