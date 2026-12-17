@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Agent00 — AI Candidate-Ranking Agent | Bruce Omondi</title>
+<meta name="description" content="Case study: Agent00, an AI agent by Bruce Omondi that parses a job description with Mistral, finds public profiles via Brave Search and scores each candidate 0–10.">
+<meta name="author" content="Bruce Omondi">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#fafafa">
+<link rel="canonical" href="https://ochiengbruce.tech/projects/agent00/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Bruce Omondi">
+<meta property="og:title" content="Agent00 — AI Candidate-Ranking Agent | Bruce Omondi">
+<meta property="og:description" content="Case study: Agent00, an AI agent by Bruce Omondi that parses a job description with Mistral, finds public profiles via Brave Search and scores each candidate 0–10.">
+<meta property="og:url" content="https://ochiengbruce.tech/projects/agent00/">
+<meta property="og:image" content="https://ochiengbruce.tech/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Agent00 — AI Candidate-Ranking Agent | Bruce Omondi">
+<meta name="twitter:description" content="Case study: Agent00, an AI agent by Bruce Omondi that parses a job description with Mistral, finds public profiles via Brave Search and scores each candidate 0–10.">
+<meta name="twitter:image" content="https://ochiengbruce.tech/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Newsreader:ital,opsz,wght@1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/page.css?v=1">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "SoftwareSourceCode",
+   "name": "Agent00",
+   "headline": "An AI agent that shortlists candidates for a job",
+   "description": "Case study: Agent00, an AI agent by Bruce Omondi that parses a job description with Mistral, finds public profiles via Brave Search and scores each candidate 0–10.",
+   "url": "https://ochiengbruce.tech/projects/agent00/",
+   "codeRepository": "https://github.com/Tkayops/Agent00",
+   "programmingLanguage": [
+    "Python"
+   ],
+   "keywords": "Python, LangChain, Mistral AI, Brave Search API, Requests, python-dotenv",
+   "author": {
+    "@id": "https://ochiengbruce.tech/#person"
+   },
+   "dateModified": "2026-12-17"
+  },
+  {
+   "@type": "Person",
+   "@id": "https://ochiengbruce.tech/#person",
+   "name": "Bruce Omondi",
+   "url": "https://ochiengbruce.tech/",
+   "jobTitle": "Backend Software Developer",
+   "sameAs": [
+    "https://github.com/Tkayops",
+    "https://www.linkedin.com/in/bruce-omondi-"
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://ochiengbruce.tech/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Work",
+     "item": "https://ochiengbruce.tech/#work"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Agent00",
+     "item": "https://ochiengbruce.tech/projects/agent00/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="wm" href="/">ochiengbruce<b>.</b>tech</a>
+  <nav class="nav" aria-label="Site">
+    <a href="/#work">Work</a>
+    <a href="/services/">Services</a>
+    <a href="/cv.pdf">CV</a>
+    <a class="key key--ink" href="mailto:bruceomondi960@gmail.com?subject=Hello%20Bruce">Email me</a>
+  </nav>
+</div></header>
+<main id="main">
+<section class="hero"><div class="wrap">
+  <ol class="crumbs"><li><a href="/">Home</a></li><li><a href="/#work">Work</a></li><li aria-current="page">Agent00</li></ol>
+  <p class="kicker rv">Case study · AI agents · Recruiting</p>
+  <h1 class="rv">An AI agent that shortlists candidates for a job</h1>
+  <p class="lead rv">Paste in a job description and Agent00 works out what the role needs, finds matching public profiles, and scores every candidate from 0 to 10 with a written reason. Built with LangChain, Mistral and the Brave Search API.</p>
+  <div class="hero__keys rv">
+    <a class="key key--ink" href="https://github.com/Tkayops/Agent00" rel="noopener">View the code on GitHub ↗</a>
+    <a class="key" href="/#work">All projects</a>
+  </div>
+  <div class="facts rv"><div><b>3</b><span>steps: understand, search, rank</span></div><div><b>0–10</b><span>score per candidate, with a reason</span></div><div><b>10</b><span>candidates ranked per search</span></div><div><b>0</b><span>logins: public search results only</span></div></div>
+</div></section>
+
+<section class="sec"><div class="wrap cols">
+  <h2 class="rv">The problem</h2>
+  <div class="prose rv"><p>The first pass of recruiting is slow: turning a job description into search terms, then reading profile after profile to decide who is worth a closer look.</p><p>I wanted to see how much of that first pass an LLM agent can do well, and to do it <strong>responsibly</strong>: no logging in to LinkedIn and no scraping behind a login, only information that is already public, and a score that always comes with a reason a person can check.</p></div>
+</div></section>
+<section class="sec"><div class="wrap cols">
+  <h2 class="rv">What I built</h2>
+  <div class="rv"><ul class="ticks"><li><strong>Understanding the job:</strong> a LangChain prompt asks Mistral to pull the job title, skills, years of experience, domain and certifications out of free text as JSON. The parser copes with the model wrapping its JSON in extra text.</li><li><strong>Finding candidates:</strong> the Brave Search API is queried for public LinkedIn profiles matching the title and skills. Duplicate profiles are removed, and the public title, headline and snippets are kept for up to 10 candidates.</li><li><strong>Ranking with reasons:</strong> Mistral scores each candidate from 0 to 10 and explains why. The prompt tells it to judge only what the profile text shows and to score low, saying what's missing, when there isn't enough to go on.</li><li><strong>Guardrails:</strong> scores are clamped to 0–10, malformed model output becomes a safe zero with an explanation instead of a crash, and search failures produce clear errors.</li><li><strong>History:</strong> every search and its ranked candidates are saved, so earlier shortlists can be reused.</li><li><strong>Keys out of code:</strong> the Mistral and Brave API keys come from environment variables, with an <code>.env.example</code> template.</li></ul></div>
+</div></section>
+
+<section class="sec dark"><div class="wrap">
+  <h2 class="rv">How it fits together</h2>
+  <p class="prose rv">Three small, single-purpose steps, each with its own prompt, so each one can be tested and improved on its own.</p>
+  <div class="flow"><p class="flow__label">Understand</p><div class="flow__row rv"><div class="node"><b>Job description</b><span>pasted as plain text</span></div><span class="arrow" aria-hidden="true">→</span><div class="node node--hi"><b>Parser</b><span>LangChain + Mistral</span></div><span class="arrow" aria-hidden="true">→</span><div class="node"><b>Structured job</b><span>title, skills, experience, domain</span></div></div><p class="flow__label">Search and rank</p><div class="flow__row rv"><div class="node"><b>Brave Search API</b><span>public LinkedIn results only</span></div><span class="arrow" aria-hidden="true">→</span><div class="node node--hi"><b>Ranker</b><span>Mistral: score 0–10 + reason</span></div><span class="arrow" aria-hidden="true">→</span><div class="node"><b>Shortlist + history</b><span>saved for reuse</span></div></div></div>
+  
+</div></section>
+
+<section class="sec"><div class="wrap cols">
+  <h2 class="rv">Tech stack</h2>
+  <div class="rv"><ul class="chips"><li>Python</li><li>LangChain</li><li>Mistral AI</li><li>Brave Search API</li><li>Requests</li><li>python-dotenv</li></ul></div>
+</div></section>
+
+<section class="sec"><div class="wrap cols">
+  <h2 class="rv">What this project shows</h2>
+  <div class="rv"><ul class="ticks"><li><strong>LLM agents with guardrails:</strong> structured output, clamped scores and explicit handling of missing information.</li><li><strong>Privacy-aware design:</strong> public data only, and secrets kept out of the code.</li><li><strong>Turning messy text into structured data</strong> that other code can rely on.</li></ul><p class="prose" style="margin-top:22px;font-size:.92rem">Agent00 is a command-line prototype. Natural next steps are a web interface and measuring its shortlists against ones made by human recruiters.</p></div>
+</div></section>
+<section class="sec"><div class="wrap"><h2 class="rv">More work</h2><div class="next rv"><a href="/projects/health-data-lakehouse/"><small>Case study</small><b>Health Data Lakehouse</b><span>Governed hospital data platform: Kafka, dbt, PostgreSQL, OPA.</span></a><a href="/projects/scrawl-ocr/"><small>Case study</small><b>Scrawl OCR</b><span>Offline OCR for handwriting and clinical forms.</span></a><a href="/projects/gari/"><small>Case study</small><b>Gari</b><span>Garage management SaaS for Nairobi, with M-Pesa and eTIMS.</span></a><a href="/projects/ulizaai/"><small>Case study</small><b>UlizaAI</b><span>Ask questions about Kenya&#x27;s Constitution.</span></a><a href="/projects/vop-lms/"><small>Case study</small><b>VOP LMS</b><span>Bilingual Bible-study learning platform, team project.</span></a><a href="/services/"><small>Work with me</small><b>Services</b><span>APIs, data platforms, AI and integrations.</span></a></div></div></section><div class="wrap">
+  <section class="cta rv" aria-labelledby="cta-t">
+    <h2 id="cta-t">Let's build <em>something.</em></h2>
+    <p>Backend Software Developer in Nairobi, open to roles and projects. Tell me what you're building and I'll reply within a day.</p>
+    <div class="hero__keys">
+      <a class="key key--ink" href="mailto:bruceomondi960@gmail.com?subject=Hello%20Bruce">Email me</a>
+      <button class="key" type="button" data-copy="bruceomondi960@gmail.com">Copy email</button>
+      <a class="key" href="/cv.pdf">Download CV</a>
+    </div>
+  </section>
+</div>
+</main>
+<footer class="foot"><div class="wrap">
+  <span>© 2026 Bruce Omondi · Nairobi, Kenya</span>
+  <span><a href="/">Home</a><a href="/services/">Services</a><a href="https://github.com/Tkayops" rel="me">GitHub</a><a href="https://www.linkedin.com/in/bruce-omondi-" rel="me">LinkedIn</a></span>
+</div></footer>
+<script src="/assets/page.js?v=1" defer></script>
+</body>
+</html>
