@@ -1,0 +1,5 @@
+# only the site and its server config go into the image
+*
+!site/
+!deploy/portfolio/nginx.conf
+!deploy/portfolio/nginx-main.conf

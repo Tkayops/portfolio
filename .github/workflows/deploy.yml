@@ -1,0 +1,99 @@
+# Every push to main: run CI, publish the image to GitHub Container Registry,
+# deploy it to the VPS, then confirm the live site is serving this exact commit.
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  IMAGE: ghcr.io/tkayops/portfolio
+  SITE: https://ochiengbruce.tech
+
+jobs:
+  ci:
+    uses: ./.github/workflows/ci.yml
+
+  publish:
+    name: Publish image
+    needs: ci
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      tag: ${{ steps.tag.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - id: tag
+        run: echo "tag=sha-${GITHUB_SHA::12}" >> "$GITHUB_OUTPUT"
+
+      - uses: docker/setup-buildx-action@v3
+
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: deploy/portfolio/Dockerfile
+          build-args: VERSION=${{ github.sha }}
+          push: true
+          tags: |
+            ${{ env.IMAGE }}:${{ steps.tag.outputs.tag }}
+            ${{ env.IMAGE }}:latest
+
+  deploy:
+    name: Deploy to VPS
+    needs: publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: production
+      url: https://ochiengbruce.tech
+    steps:
+      - name: Deploy over SSH (the key can only run the deploy script)
+        env:
+          SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
+          HOST: ${{ secrets.VPS_HOST }}
+          TAG: ${{ needs.publish.outputs.tag }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy
+          chmod 600 ~/.ssh/deploy
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          ssh -i ~/.ssh/deploy -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes \
+              -o ConnectTimeout=20 "deploy@$HOST" "$TAG"
+          rm -f ~/.ssh/deploy
+
+      - name: Confirm the live site serves this commit
+        run: |
+          for _ in $(seq 1 30); do
+            live=$(curl -fs "$SITE/version.txt" || true)
+            if [ "$live" = "$GITHUB_SHA" ]; then echo "Live on $GITHUB_SHA"; exit 0; fi
+            sleep 5
+          done
+          echo "::error::The live site is not serving $GITHUB_SHA (it reports '$live')."
+          exit 1
+
+      - name: Live pages respond
+        run: |
+          for path in / /services/ /projects/gari/ /cv.pdf; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "$SITE$path")
+            echo "$code $path"
+            [ "$code" = 200 ]
+          done

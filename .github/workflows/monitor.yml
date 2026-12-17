@@ -1,0 +1,60 @@
+# Daily health check of the live site: pages up, HTTPS certificate not close to expiry,
+# security headers still in place. Weekly: every external link still works.
+# A failed run emails you (GitHub notifies on failed scheduled workflows).
+name: Monitor
+
+on:
+  schedule:
+    - cron: "0 5 * * *"    # daily 05:00 UTC (08:00 Nairobi)
+    - cron: "30 5 * * 0"   # Sundays: also check external links
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  HOST: ochiengbruce.tech
+
+jobs:
+  uptime:
+    name: Site, certificate and headers
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pages respond
+        run: |
+          for path in / /services/ /projects/gari/ /projects/scrawl-ocr/ /projects/health-data-lakehouse/ /cv.pdf; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "https://$HOST$path")
+            echo "$code $path"
+            [ "$code" = 200 ] || { echo "::error::$path returned $code"; exit 1; }
+          done
+
+      - name: Certificate has at least 14 days left
+        run: |
+          end=$(echo | openssl s_client -connect "$HOST:443" -servername "$HOST" 2>/dev/null | openssl x509 -noout -enddate | cut -d= -f2)
+          days=$(( ( $(date -d "$end" +%s) - $(date +%s) ) / 86400 ))
+          echo "Certificate expires $end ($days days)"
+          [ "$days" -ge 14 ] || { echo "::error::Certificate expires in $days days"; exit 1; }
+
+      - name: Security headers present
+        run: |
+          headers=$(curl -sI --max-time 20 "https://$HOST/")
+          for h in strict-transport-security content-security-policy x-content-type-options x-frame-options referrer-policy; do
+            if echo "$headers" | grep -qi "^$h:"; then echo "ok $h"; else echo "::error::Missing header $h"; exit 1; fi
+          done
+
+  links:
+    name: External links
+    if: github.event.schedule == '30 5 * * 0' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --no-progress
+            --root-dir ${{ github.workspace }}/site
+            --exclude linkedin\.com
+            --exclude fonts\.googleapis\.com
+            --exclude fonts\.gstatic\.com
+            'site/**/*.html'
+          fail: true

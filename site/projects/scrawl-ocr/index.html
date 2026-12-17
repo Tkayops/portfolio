@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Scrawl OCR — Offline Handwriting OCR | Bruce Omondi</title>
+<meta name="description" content="Case study: Scrawl, offline OCR for messy handwriting and clinical forms by Bruce Omondi in Kenya. TrOCR, RapidOCR and ClinicalBERT; no GPU, no uploads.">
+<meta name="author" content="Bruce Omondi">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#fafafa">
+<link rel="canonical" href="https://ochiengbruce.tech/projects/scrawl-ocr/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Bruce Omondi">
+<meta property="og:title" content="Scrawl OCR — Offline Handwriting OCR | Bruce Omondi">
+<meta property="og:description" content="Case study: Scrawl, offline OCR for messy handwriting and clinical forms by Bruce Omondi in Kenya. TrOCR, RapidOCR and ClinicalBERT; no GPU, no uploads.">
+<meta property="og:url" content="https://ochiengbruce.tech/projects/scrawl-ocr/">
+<meta property="og:image" content="https://ochiengbruce.tech/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Scrawl OCR — Offline Handwriting OCR | Bruce Omondi">
+<meta name="twitter:description" content="Case study: Scrawl, offline OCR for messy handwriting and clinical forms by Bruce Omondi in Kenya. TrOCR, RapidOCR and ClinicalBERT; no GPU, no uploads.">
+<meta name="twitter:image" content="https://ochiengbruce.tech/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Newsreader:ital,opsz,wght@1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/page.css?v=1">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "SoftwareSourceCode",
+   "name": "Scrawl OCR",
+   "headline": "Reading handwriting and clinical forms, fully offline",
+   "description": "Case study: Scrawl, offline OCR for messy handwriting and clinical forms by Bruce Omondi in Kenya. TrOCR, RapidOCR and ClinicalBERT; no GPU, no uploads.",
+   "url": "https://ochiengbruce.tech/projects/scrawl-ocr/",
+   "codeRepository": "https://github.com/Tkayops/scrawl-ocr",
+   "programmingLanguage": [
+    "Python",
+    "JavaScript"
+   ],
+   "keywords": "Python, PyTorch, TrOCR, SimpleHTR, TensorFlow, RapidOCR, ONNX Runtime, Bio_ClinicalBERT, Hugging Face Transformers, pypdfium2, JavaScript",
+   "author": {
+    "@id": "https://ochiengbruce.tech/#person"
+   },
+   "dateModified": "2026-12-15"
+  },
+  {
+   "@type": "Person",
+   "@id": "https://ochiengbruce.tech/#person",
+   "name": "Bruce Omondi",
+   "url": "https://ochiengbruce.tech/",
+   "jobTitle": "Backend Software Developer",
+   "sameAs": [
+    "https://github.com/Tkayops",
+    "https://www.linkedin.com/in/bruce-omondi-"
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://ochiengbruce.tech/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Work",
+     "item": "https://ochiengbruce.tech/#work"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Scrawl OCR",
+     "item": "https://ochiengbruce.tech/projects/scrawl-ocr/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="wm" href="/">ochiengbruce<b>.</b>tech</a>
+  <nav class="nav" aria-label="Site">
+    <a href="/#work">Work</a>
+    <a href="/services/">Services</a>
+    <a href="/cv.pdf">CV</a>
+    <a class="key key--ink" href="mailto:bruceomondi960@gmail.com?subject=Hello%20Bruce">Email me</a>
+  </nav>
+</div></header>
+<main id="main">
+<section class="hero"><div class="wrap">
+  <ol class="crumbs"><li><a href="/">Home</a></li><li><a href="/#work">Work</a></li><li aria-current="page">Scrawl OCR</li></ol>
+  <p class="kicker rv">Case study · AI · Document processing</p>
+  <h1 class="rv">Reading handwriting and clinical forms, fully offline</h1>
+  <p class="lead rv">Scrawl reads handwritten notes, typed letters and forms, and returns plain text plus structured data: fields, tables, dates, doses and blood pressure readings. Everything runs on the computer itself. No GPU is needed and nothing is uploaded.</p>
+  <div class="hero__keys rv">
+    <a class="key key--ink" href="https://github.com/Tkayops/scrawl-ocr" rel="noopener">View the code on GitHub ↗</a>
+    <a class="key" href="/#work">All projects</a>
+  </div>
+  <div class="facts rv"><div><b>0</b><span>uploads: runs fully offline</span></div><div><b>No GPU</b><span>runs on an ordinary CPU</span></div><div><b>~1 min</b><span>per handwritten page, Accurate mode</span></div><div><b>10–20 s</b><span>per page, Fast mode</span></div><div><b>5</b><span>export formats</span></div></div>
+</div></section>
+
+<section class="sec"><div class="wrap cols">
+  <h2 class="rv">The problem</h2>
+  <div class="prose rv"><p>Clinics and offices still run on paper: intake forms, handwritten notes, prescriptions. Cloud OCR services mean sending sensitive documents to a third party, and most of them struggle with real, messy handwriting.</p><p>I wanted a tool that a clinic could run on its own computer, that handles handwriting well enough to be useful, and that turns a scanned form into <strong>data you can actually use</strong>, not just a wall of text.</p></div>
+</div></section>
+<section class="sec"><div class="wrap cols">
+  <h2 class="rv">What I built</h2>
+  <div class="rv"><ul class="ticks"><li><strong>Two handwriting modes:</strong> Accurate (the default) uses Microsoft's TrOCR, cross-checked with SimpleHTR, and roughly halves errors on real-world handwriting; Fast uses SimpleHTR alone.</li><li><strong>Clinical word reconstruction:</strong> in Accurate mode, Bio_ClinicalBERT works with TrOCR to rebuild words that are hard to read, guided by a built-in clinical vocabulary you can extend.</li><li><strong>Printed text and layout:</strong> RapidOCR (PaddleOCR PP-OCRv4 through ONNX Runtime) detects text and reads printed lines; PDFs are rendered page by page at 200 dpi.</li><li><strong>Structured output:</strong> lines with confidence scores, <code>Label: value</code> fields, tables, and typed values such as dates, doses, blood pressure, phone numbers and emails.</li><li><strong>A web UI built for correcting:</strong> handwriting and printed text are boxed in different colours on the page; hard-to-read words are marked, and clicking one offers alternatives. Fields and tables update as you edit.</li><li><strong>Optional local helpers:</strong> a second opinion from a vision-language model on a local server (for example Qwen2.5-VL through Ollama), or MinerU for complex layouts, both still on your own machine.</li><li><strong>Exports:</strong> a printable formatted document (HTML), formatted text, Markdown, CSV with one row per line, and the full JSON.</li><li><strong>Hardware-aware setup:</strong> one setup script detects the machine and installs the matching builds.</li></ul></div>
+</div></section>
+
+<section class="sec dark"><div class="wrap">
+  <h2 class="rv">How it fits together</h2>
+  <p class="prose rv">Each page is split into printed and handwritten lines, read by the model that suits it, then turned into structured data you can check and correct before exporting.</p>
+  <div class="flow"><p class="flow__label">Input</p><div class="flow__row rv"><div class="node"><b>Scan, photo or PDF</b><span>dropped into the web UI</span></div><span class="arrow" aria-hidden="true">→</span><div class="node"><b>pypdfium2</b><span>PDF pages at 200 dpi</span></div><span class="arrow" aria-hidden="true">→</span><div class="node node--hi"><b>RapidOCR</b><span>finds every text line</span></div></div><p class="flow__label">Read</p><div class="flow__row rv"><div class="node"><b>Printed lines</b><span>RapidOCR · ONNX Runtime</span></div><span class="arrow" aria-hidden="true">→</span><div class="node node--hi"><b>Handwritten lines</b><span>TrOCR or SimpleHTR</span></div><span class="arrow" aria-hidden="true">→</span><div class="node"><b>Bio_ClinicalBERT</b><span>rebuilds unclear words</span></div></div><p class="flow__label">Structure and export</p><div class="flow__row rv"><div class="node node--hi"><b>Fields, tables, typed values</b><span>dates, doses, BP, phones</span></div><span class="arrow" aria-hidden="true">→</span><div class="node"><b>Review in the browser</b><span>pick alternatives, edit</span></div><span class="arrow" aria-hidden="true">→</span><div class="node"><b>Export</b><span>HTML, TXT, Markdown, CSV, JSON</span></div></div></div>
+  
+</div></section>
+
+<section class="sec"><div class="wrap cols">
+  <h2 class="rv">Tech stack</h2>
+  <div class="rv"><ul class="chips"><li>Python</li><li>PyTorch</li><li>TrOCR</li><li>SimpleHTR</li><li>TensorFlow</li><li>RapidOCR</li><li>ONNX Runtime</li><li>Bio_ClinicalBERT</li><li>Hugging Face Transformers</li><li>pypdfium2</li><li>JavaScript</li></ul></div>
+</div></section>
+
+<section class="sec"><div class="wrap cols">
+  <h2 class="rv">What this project shows</h2>
+  <div class="rv"><ul class="ticks"><li><strong>Applied AI under real constraints:</strong> no GPU, no internet, sensitive data, messy input.</li><li><strong>Combining models sensibly:</strong> each part of the page goes to the model that handles it best, with language-model correction on top.</li><li><strong>Product thinking:</strong> confidence, alternatives and editing in the UI, because OCR will never be perfect.</li></ul></div>
+</div></section>
+<section class="sec"><div class="wrap"><h2 class="rv">More work</h2><div class="next rv"><a href="/projects/health-data-lakehouse/"><small>Case study</small><b>Health Data Lakehouse</b><span>Governed hospital data platform: Kafka, dbt, PostgreSQL, OPA.</span></a><a href="/projects/gari/"><small>Case study</small><b>Gari</b><span>Garage management SaaS for Nairobi, with M-Pesa and eTIMS.</span></a><a href="/services/"><small>Work with me</small><b>Services</b><span>APIs, data platforms, AI and integrations.</span></a></div></div></section><div class="wrap">
+  <section class="cta rv" aria-labelledby="cta-t">
+    <h2 id="cta-t">Let's build <em>something.</em></h2>
+    <p>Backend Software Developer in Nairobi, open to roles and projects. Tell me what you're building and I'll reply within a day.</p>
+    <div class="hero__keys">
+      <a class="key key--ink" href="mailto:bruceomondi960@gmail.com?subject=Hello%20Bruce">Email me</a>
+      <button class="key" type="button" data-copy="bruceomondi960@gmail.com">Copy email</button>
+      <a class="key" href="/cv.pdf">Download CV</a>
+    </div>
+  </section>
+</div>
+</main>
+<footer class="foot"><div class="wrap">
+  <span>© 2026 Bruce Omondi · Nairobi, Kenya</span>
+  <span><a href="/">Home</a><a href="/services/">Services</a><a href="https://github.com/Tkayops" rel="me">GitHub</a><a href="https://www.linkedin.com/in/bruce-omondi-" rel="me">LinkedIn</a></span>
+</div></footer>
+<script src="/assets/page.js?v=1" defer></script>
+</body>
+</html>

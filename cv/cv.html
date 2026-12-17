@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bruce Omondi — CV</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 11mm 14mm 10mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Inter Tight", Arial, sans-serif; font-size: 9.3pt; line-height: 1.33; color: #111; }
+  h1 { margin: 0; font-size: 21pt; font-weight: 600; letter-spacing: -0.02em; }
+  .role { margin: 1px 0 4px; font-size: 11pt; font-weight: 500; color: #1d7a42; }
+  .contact { color: #333; font-size: 9pt; }
+  .contact a { color: inherit; text-decoration: none; }
+  h2 { margin: 9px 0 4px; padding-bottom: 2px; border-bottom: 1px solid #c9c9c9; font-size: 9.6pt; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+  p { margin: 0; }
+  .skills p { margin: 1px 0; }
+  .skills b { font-weight: 600; }
+  .job { margin-top: 5px; break-inside: avoid; }
+  .job__h { display: flex; justify-content: space-between; gap: 12px; }
+  .job__h b { font-weight: 600; }
+  .job__h span { color: #444; white-space: nowrap; }
+  ul { margin: 2px 0 0; padding-left: 15px; }
+  li { margin: 1px 0; }
+  .muted { color: #444; }
+  .link { color: #444; font-size: 8.8pt; }
+</style>
+</head>
+<body>
+  <h1>Bruce Omondi</h1>
+  <p class="role">Backend Software Developer</p>
+  <p class="contact">Nairobi, Kenya · <a href="https://ochiengbruce.tech">ochiengbruce.tech</a> · <a href="mailto:bruceomondi960@gmail.com">bruceomondi960@gmail.com</a> · <a href="https://www.linkedin.com/in/bruce-omondi-">linkedin.com/in/bruce-omondi-</a> · <a href="https://github.com/Tkayops">github.com/Tkayops</a></p>
+
+  <h2>Summary</h2>
+  <p>Backend software developer with 4+ years of experience building web applications, APIs and data systems, currently at Pointbreak Tech Solutions building secure, AI-ready services. Works across Python, PostgreSQL, Kafka, Docker and LLM integration, with a security-first approach: access policies, single sign-on and audit logging. BSc in Applied Computer Technology from USIU-Africa.</p>
+
+  <h2>Skills</h2>
+  <div class="skills">
+    <p><b>Languages:</b> Python, SQL, JavaScript, TypeScript, Dart</p>
+    <p><b>Backend &amp; APIs:</b> Flask, FastAPI, Node.js / Express, REST APIs, JWT authentication, microservices</p>
+    <p><b>Data:</b> PostgreSQL, MySQL, Apache Kafka, Debezium (CDC), dbt, Valkey / Redis</p>
+    <p><b>DevOps &amp; Security:</b> Docker, Docker Compose, Kubernetes (Minikube), Keycloak (OIDC / SSO), Open Policy Agent, Git / GitHub</p>
+    <p><b>AI / ML:</b> PyTorch, Hugging Face Transformers, LlamaIndex, Mistral API, MLflow, ONNX Runtime</p>
+    <p><b>Frontend:</b> React, HTML, CSS, JavaScript</p>
+  </div>
+
+  <h2>Experience</h2>
+  <div class="job">
+    <div class="job__h"><p><b>Software Developer (Backend)</b> — Pointbreak Tech Solutions, Nairobi</p><span>Oct 2025 – Present</span></div>
+    <ul>
+      <li>Build fast, secure backend services and APIs designed for AI integration.</li>
+      <li>Design databases and microservices, and integrate AI models into production systems.</li>
+    </ul>
+  </div>
+  <div class="job">
+    <div class="job__h"><p><b>Software Developer</b> — Mihadi Group Ltd, Nairobi</p><span>May 2025 – Jan 2026</span></div>
+    <ul>
+      <li>Built custom business-automation tools, process-optimisation software and system integrations tailored to client needs.</li>
+      <li>Worked with cross-functional teams to deploy and support these solutions, improving clients' operational efficiency.</li>
+    </ul>
+  </div>
+  <div class="job">
+    <div class="job__h"><p><b>Full-stack Developer Intern</b> — KCB Bank Group, Nairobi</p><span>Feb 2025 – May 2025</span></div>
+    <ul>
+      <li>Built and maintained software with a focus on API development and system integrations.</li>
+      <li>Improved system functionality and performance while collaborating with engineering teams on scalable applications.</li>
+    </ul>
+  </div>
+  <div class="job">
+    <div class="job__h"><p><b>Web Developer</b> — Transport Workers Union Kenya, Nairobi</p><span>Jan 2022 – Jan 2025</span></div>
+    <ul>
+      <li>Designed, built and maintained the union's web applications over three years.</li>
+    </ul>
+  </div>
+
+  <h2>Selected Projects</h2>
+  <div class="job">
+    <div class="job__h"><p><b>Health Data Lakehouse</b> <span class="link">· github.com/Tkayops/data-lakehouse</span></p><span>2026</span></div>
+    <ul>
+      <li>Governed data platform for hospital clinical, lab, pharmacy, claims and operations data: Debezium change-data-capture into Kafka, then a PostgreSQL warehouse.</li>
+      <li>52 tables published in a single transaction only when all 319 data tests pass; 118 policy tests; access enforced with Open Policy Agent and Keycloak SSO; Data API plus an MLflow / JupyterHub ML layer, all in a 10-service Docker Compose stack.</li>
+    </ul>
+  </div>
+  <div class="job">
+    <div class="job__h"><p><b>Scrawl OCR</b> <span class="link">· github.com/Tkayops/scrawl-ocr</span></p><span>2026</span></div>
+    <ul>
+      <li>Fully offline OCR for handwriting and clinical forms, combining TrOCR, SimpleHTR and RapidOCR with Bio_ClinicalBERT to reconstruct unclear words; runs on CPU with a web UI.</li>
+      <li>Extracts fields, tables and typed values (dates, doses, blood pressure) and exports HTML, Markdown, CSV and JSON.</li>
+    </ul>
+  </div>
+  <div class="job">
+    <div class="job__h"><p><b>Gari — Garage Management SaaS</b> <span class="link">· github.com/Tkayops/gari-garage-saas</span></p><span>2026</span></div>
+    <ul>
+      <li>Multi-tenant Flask SaaS for Nairobi garages: server-enforced job-card workflow, customer quote-approval links, M-Pesa code validation and VAT invoices ready for KRA eTIMS.</li>
+      <li>Role-based access control and audit log, with tenant isolation verified by API and end-to-end tests.</li>
+    </ul>
+  </div>
+  <div class="job">
+    <div class="job__h"><p><b>Agent00</b> <span class="link">· github.com/Tkayops/Agent00</span></p><span>2025</span></div>
+    <ul><li>AI recruiting agent that parses job descriptions, gathers candidate profiles and ranks candidates by semantic fit using Mistral.</li></ul>
+  </div>
+
+  <h2>Education</h2>
+  <div class="job__h"><p><b>BSc, Applied Computer Technology</b> — United States International University–Africa, Nairobi</p><span>2021 – 2025</span></div>
+  <p class="muted">Focus: software engineering and cybersecurity.</p>
+
+  <h2>Certifications &amp; Volunteering</h2>
+  <p>Introduction to Cybersecurity · Introduction to Data Science · Electronic Arts Software Engineering Job Simulation</p>
+  <p class="muted">Volunteer Teacher &amp; Assistant, Magodo Children Centre (Apr 2023 – Aug 2024).</p>
+</body>
+</html>

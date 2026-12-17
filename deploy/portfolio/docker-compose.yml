@@ -1,0 +1,20 @@
+# Runs on the VPS in /opt/deploy/portfolio. The image is built and published by GitHub Actions;
+# the deploy job writes the tag to .env (TAG=sha-...) and runs `docker compose up -d`.
+services:
+  portfolio:
+    image: ghcr.io/tkayops/portfolio:${TAG:-latest}
+    container_name: portfolio
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - web
+
+networks:
+  web:
+    external: true

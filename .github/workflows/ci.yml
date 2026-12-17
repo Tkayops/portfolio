@@ -1,0 +1,81 @@
+# Checks every change: the pages, the HTML, the JavaScript, and the container that serves them.
+# Runs on pull requests and branch pushes; deploy.yml calls it before every deploy to main.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches-ignore: [main]
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  site:
+    name: Validate site
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Generated pages are up to date
+        run: |
+          date=$(grep -m1 -o '<lastmod>[^<]*' site/sitemap.xml | cut -c10-)
+          (cd site && PAGES_DATE="$date" python ../tools/build_pages.py)
+          if ! git diff --exit-code -- site; then
+            echo "::error::The pages are out of date. Run 'cd site && python3 ../tools/build_pages.py' and commit the result."
+            exit 1
+          fi
+
+      - name: Site checks (titles, descriptions, links, sitemap, structured data)
+        run: python tools/check_site.py site
+
+      - name: JavaScript syntax
+        run: |
+          node --check site/main.js
+          node --check site/assets/page.js
+
+      - name: HTML validation
+        run: npx --yes html-validate@8.24.0 "site/**/*.html"
+
+  container:
+    name: Build, test and scan container
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build image
+        run: docker build -f deploy/portfolio/Dockerfile --build-arg VERSION="$GITHUB_SHA" -t portfolio:ci .
+
+      - name: Smoke test (read-only, non-root, no capabilities, as in production)
+        run: |
+          docker run -d --name pf --read-only --tmpfs /tmp --cap-drop ALL \
+            --security-opt no-new-privileges -p 8080:80 portfolio:ci
+          for _ in $(seq 1 20); do curl -fs localhost:8080/ >/dev/null && break; sleep 1; done
+          for path in / /services/ /projects/gari/ /projects/scrawl-ocr/ /projects/health-data-lakehouse/ \
+                      /cv.pdf /sitemap.xml /robots.txt /og.jpg /assets/page.css /style.css /main.js; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "localhost:8080$path")
+            echo "$code $path"
+            [ "$code" = 200 ] || { docker logs pf; exit 1; }
+          done
+          [ "$(curl -s -o /dev/null -w '%{http_code}' localhost:8080/does-not-exist)" = 404 ]
+          [ "$(curl -s localhost:8080/version.txt)" = "$GITHUB_SHA" ]
+          [ "$(docker exec pf id -u)" != 0 ]
+
+      - name: Scan image for known vulnerabilities
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          image-ref: portfolio:ci
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true
+          exit-code: "1"

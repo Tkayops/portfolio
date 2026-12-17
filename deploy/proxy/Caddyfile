@@ -1,0 +1,28 @@
+# Replace ochiengbruce.tech with your domain. Caddy fetches HTTPS certificates on its own
+# once DNS points at this server.
+
+ochiengbruce.tech {
+	encode gzip zstd
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		X-Frame-Options "DENY"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		Content-Security-Policy "default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+		Cross-Origin-Opener-Policy "same-origin"
+		-Server
+	}
+	reverse_proxy portfolio:80
+}
+
+www.ochiengbruce.tech {
+	redir https://ochiengbruce.tech{uri} permanent
+}
+
+# Adding another app later: run it on the "web" network, then add a block like this
+# and run: docker compose exec caddy caddy reload --config /etc/caddy/Caddyfile
+#
+# api.ochiengbruce.tech {
+# 	reverse_proxy my-api:8000
+# }

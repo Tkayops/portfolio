@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Health Data Lakehouse — Data Engineering Case Study | Bruce Omondi</title>
+<meta name="description" content="Case study: a governed hospital data platform by Bruce Omondi, a data engineer in Kenya. Debezium, Kafka, Iceberg, dbt, PostgreSQL and a policy-checked FHIR API.">
+<meta name="author" content="Bruce Omondi">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#fafafa">
+<link rel="canonical" href="https://ochiengbruce.tech/projects/health-data-lakehouse/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Bruce Omondi">
+<meta property="og:title" content="Health Data Lakehouse — Data Engineering Case Study | Bruce Omondi">
+<meta property="og:description" content="Case study: a governed hospital data platform by Bruce Omondi, a data engineer in Kenya. Debezium, Kafka, Iceberg, dbt, PostgreSQL and a policy-checked FHIR API.">
+<meta property="og:url" content="https://ochiengbruce.tech/projects/health-data-lakehouse/">
+<meta property="og:image" content="https://ochiengbruce.tech/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Health Data Lakehouse — Data Engineering Case Study | Bruce Omondi">
+<meta name="twitter:description" content="Case study: a governed hospital data platform by Bruce Omondi, a data engineer in Kenya. Debezium, Kafka, Iceberg, dbt, PostgreSQL and a policy-checked FHIR API.">
+<meta name="twitter:image" content="https://ochiengbruce.tech/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Newsreader:ital,opsz,wght@1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/page.css?v=1">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "SoftwareSourceCode",
+   "name": "Health Data Lakehouse",
+   "headline": "A governed data platform for hospitals",
+   "description": "Case study: a governed hospital data platform by Bruce Omondi, a data engineer in Kenya. Debezium, Kafka, Iceberg, dbt, PostgreSQL and a policy-checked FHIR API.",
+   "url": "https://ochiengbruce.tech/projects/health-data-lakehouse/",
+   "codeRepository": "https://github.com/Tkayops/data-lakehouse",
+   "programmingLanguage": [
+    "Python",
+    "SQL",
+    "Rego"
+   ],
+   "keywords": "Python, PostgreSQL 18, Apache Kafka, Debezium, Apache Iceberg, dbt, Open Policy Agent, Keycloak, APISIX, Airflow, Superset, JupyterHub, MLflow, OpenSearch, OpenBao, Grafana, Docker Compose, FHIR R4",
+   "author": {
+    "@id": "https://ochiengbruce.tech/#person"
+   },
+   "dateModified": "2026-12-15"
+  },
+  {
+   "@type": "Person",
+   "@id": "https://ochiengbruce.tech/#person",
+   "name": "Bruce Omondi",
+   "url": "https://ochiengbruce.tech/",
+   "jobTitle": "Backend Software Developer",
+   "sameAs": [
+    "https://github.com/Tkayops",
+    "https://www.linkedin.com/in/bruce-omondi-"
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://ochiengbruce.tech/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Work",
+     "item": "https://ochiengbruce.tech/#work"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Health Data Lakehouse",
+     "item": "https://ochiengbruce.tech/projects/health-data-lakehouse/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="wm" href="/">ochiengbruce<b>.</b>tech</a>
+  <nav class="nav" aria-label="Site">
+    <a href="/#work">Work</a>
+    <a href="/services/">Services</a>
+    <a href="/cv.pdf">CV</a>
+    <a class="key key--ink" href="mailto:bruceomondi960@gmail.com?subject=Hello%20Bruce">Email me</a>
+  </nav>
+</div></header>
+<main id="main">
+<section class="hero"><div class="wrap">
+  <ol class="crumbs"><li><a href="/">Home</a></li><li><a href="/#work">Work</a></li><li aria-current="page">Health Data Lakehouse</li></ol>
+  <p class="kicker rv">Case study · Data engineering · Health tech</p>
+  <h1 class="rv">A governed data platform for hospitals</h1>
+  <p class="lead rv">Health Data Lakehouse brings a hospital&#x27;s clinical, lab, pharmacy, finance, insurance and operations data into one place, and only lets people reach it through policy checks. Built with Debezium, Kafka, Apache Iceberg, dbt and PostgreSQL; entirely open source.</p>
+  <div class="hero__keys rv">
+    <a class="key key--ink" href="https://github.com/Tkayops/data-lakehouse" rel="noopener">View the code on GitHub ↗</a>
+    <a class="key" href="/#work">All projects</a>
+  </div>
+  <div class="facts rv"><div><b>52</b><span>published tables</span></div><div><b>319</b><span>data tests</span></div><div><b>118</b><span>policy tests</span></div><div><b>17</b><span>FHIR resource types</span></div><div><b>16</b><span>services running together</span></div></div>
+</div></section>
+
+<section class="sec"><div class="wrap cols">
+  <h2 class="rv">The problem</h2>
+  <div class="prose rv"><p>Hospital data lives in many systems at once: patient records, the lab system, pharmacy, billing and insurance, and an old bed board. Analysts, clinicians and data scientists all need it, and almost all of it is highly sensitive.</p><p>The usual shortcut, copying everything into one database and handing out logins, makes it impossible to say who saw what and why. I wanted a platform where <strong>every access is checked against policy</strong>, nothing identifiable reaches people who don't need it, and every number can be traced back to its source.</p></div>
+</div></section>
+<section class="sec"><div class="wrap cols">
+  <h2 class="rv">What I built</h2>
+  <div class="rv"><ul class="ticks"><li><strong>Change data capture:</strong> Debezium streams every insert, update and delete from the source databases into Kafka; Apache NiFi polls the sources that can't do change capture.</li><li><strong>Complete raw history:</strong> every raw change is archived in Apache Iceberg tables on object storage. A reconciliation run matched 58,076 change events exactly against Kafka.</li><li><strong>Write, audit, publish:</strong> dbt builds 52 tables and 17 dashboard views and runs 319 data tests; the tables are published to PostgreSQL 18 in one transaction, only if every test passes.</li><li><strong>Policy on every request:</strong> a FHIR R4 Data API checks Open Policy Agent rules (including the stated purpose of use) on each call, behind Keycloak single sign-on through an APISIX gateway. If the policy engine is down, the API fails closed.</li><li><strong>Row-level security</strong> in the warehouse, a searchable audit trail in OpenSearch, and secrets with rotation in OpenBao.</li><li><strong>De-identified analytics:</strong> Superset dashboards and an ML zone with research IDs, month-level dates and consent filtering; JupyterHub and MLflow for notebooks, experiments and a model registry.</li><li><strong>Search and exchange:</strong> full-text search over clinical notes, an OMOP research model, and a FHIR exchange server that shares records only for patients who consented.</li><li><strong>Operations:</strong> WAL archiving with restore drills, a hot standby replica, Grafana monitoring with 13 unit-tested alert rules, and Airflow running 15-minute builds and nightly reconciliation.</li></ul></div>
+</div></section>
+
+<section class="sec dark"><div class="wrap">
+  <h2 class="rv">How it fits together</h2>
+  <p class="prose rv">Data flows one way: from the source systems, through tested transformations, to three controlled ways in. Airflow orchestrates the builds; Keycloak and APISIX sit in front of every user-facing door.</p>
+  <div class="flow"><p class="flow__label">Ingest</p><div class="flow__row rv"><div class="node"><b>Source systems</b><span>records, lab, pharmacy, billing</span></div><span class="arrow" aria-hidden="true">→</span><div class="node"><b>Debezium + NiFi</b><span>change data capture</span></div><span class="arrow" aria-hidden="true">→</span><div class="node node--hi"><b>Kafka</b><span>event stream</span></div></div><div class="flow__row rv"><div class="node"><b>Iceberg raw archive</b><span>every change, on object storage</span></div><span class="arrow" aria-hidden="true">→</span><div class="node"><b>Staging</b><span>PostgreSQL</span></div></div><p class="flow__label">Transform and test</p><div class="flow__row rv"><div class="node node--hi"><b>dbt build</b><span>52 tables · 319 data tests</span></div><span class="arrow" aria-hidden="true">→</span><div class="node"><b>Write-audit-publish</b><span>one transaction, all tests pass</span></div><span class="arrow" aria-hidden="true">→</span><div class="node"><b>PostgreSQL 18 warehouse</b><span>row-level security</span></div></div><p class="flow__label">Access, always through policy</p><div class="flow__row rv"><div class="node node--hi"><b>FHIR R4 Data API</b><span>OPA policy on every call</span></div><span class="arrow" aria-hidden="true">→</span><div class="node"><b>Superset</b><span>de-identified dashboards</span></div><span class="arrow" aria-hidden="true">→</span><div class="node"><b>ML zone</b><span>JupyterHub + MLflow</span></div></div></div>
+  
+</div></section>
+
+<section class="sec"><div class="wrap cols">
+  <h2 class="rv">Tech stack</h2>
+  <div class="rv"><ul class="chips"><li>Python</li><li>PostgreSQL 18</li><li>Apache Kafka</li><li>Debezium</li><li>Apache Iceberg</li><li>dbt</li><li>Open Policy Agent</li><li>Keycloak</li><li>APISIX</li><li>Airflow</li><li>Superset</li><li>JupyterHub</li><li>MLflow</li><li>OpenSearch</li><li>OpenBao</li><li>Grafana</li><li>Docker Compose</li><li>FHIR R4</li></ul></div>
+</div></section>
+
+<section class="sec"><div class="wrap cols">
+  <h2 class="rv">What this project shows</h2>
+  <div class="rv"><ul class="ticks"><li><strong>End-to-end data engineering:</strong> ingestion, history, modelling, testing, serving and operations in one system.</li><li><strong>Security by design:</strong> policy checks, row-level security, de-identification and audit, not bolted on afterwards.</li><li><strong>Testing discipline:</strong> 319 data tests, 118 policy tests and 30 API tests, plus restore and failover drills.</li></ul><p class="prose" style="margin-top:22px;font-size:.92rem">The repository ships with synthetic demo data only. It has been built and tested on a laptop; the remaining production steps (encrypted disks, server hardening) are documented in the repo.</p></div>
+</div></section>
+<section class="sec"><div class="wrap"><h2 class="rv">More work</h2><div class="next rv"><a href="/projects/scrawl-ocr/"><small>Case study</small><b>Scrawl OCR</b><span>Offline OCR for handwriting and clinical forms.</span></a><a href="/projects/gari/"><small>Case study</small><b>Gari</b><span>Garage management SaaS for Nairobi, with M-Pesa and eTIMS.</span></a><a href="/services/"><small>Work with me</small><b>Services</b><span>APIs, data platforms, AI and integrations.</span></a></div></div></section><div class="wrap">
+  <section class="cta rv" aria-labelledby="cta-t">
+    <h2 id="cta-t">Let's build <em>something.</em></h2>
+    <p>Backend Software Developer in Nairobi, open to roles and projects. Tell me what you're building and I'll reply within a day.</p>
+    <div class="hero__keys">
+      <a class="key key--ink" href="mailto:bruceomondi960@gmail.com?subject=Hello%20Bruce">Email me</a>
+      <button class="key" type="button" data-copy="bruceomondi960@gmail.com">Copy email</button>
+      <a class="key" href="/cv.pdf">Download CV</a>
+    </div>
+  </section>
+</div>
+</main>
+<footer class="foot"><div class="wrap">
+  <span>© 2026 Bruce Omondi · Nairobi, Kenya</span>
+  <span><a href="/">Home</a><a href="/services/">Services</a><a href="https://github.com/Tkayops" rel="me">GitHub</a><a href="https://www.linkedin.com/in/bruce-omondi-" rel="me">LinkedIn</a></span>
+</div></footer>
+<script src="/assets/page.js?v=1" defer></script>
+</body>
+</html>
