@@ -1,7 +1,7 @@
 # The portfolio: static files served by Alpine's Nginx package, running as a non-root user.
 # Alpine's package gets security fixes quickly; `apk upgrade` pulls in anything released since.
 # Build from the repository root:  docker build -f deploy/portfolio/Dockerfile -t portfolio .
-FROM alpine:3.24
+FROM alpine:3.25
 
 ARG VERSION=dev
 LABEL org.opencontainers.image.source="https://github.com/Tkayops/portfolio" \
